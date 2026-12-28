@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "100x": {
+      "commit": "34b7ad35d6720ff07f96c878fab83cf2f52150c2",
+      "computedHash": "fc961336957aad954d09d87b63c26c5be1248b98e677dffcc3fa79757e4bdb8e",
+      "skillPath": "skills/100x/SKILL.md",
+      "source": "DeadInternetStudios/100x-engineer-skill",
+      "sourceType": "github"
+    },
+    "logo-design": {
+      "commit": "9e92d677c1c4b971c13f492d62d81a3de7d27442",
+      "computedHash": "1e43981509936ee4ba378f9cff590f5e547a6ed3d8b9a65ece6a43473b671ed1",
+      "skillPath": "skills/logo-design/SKILL.md",
+      "source": "kaankiziltug/logo-design-skill",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
