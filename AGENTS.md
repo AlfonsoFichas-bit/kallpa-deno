@@ -49,27 +49,28 @@ pregunta antes de asumir.
 Comandos del proyecto (`deno.json`):
 
 ```sh
-deno task dev                  # desarrollo con Vite
-deno task check                # deno fmt --check . && deno lint . && deno check
-deno task build                # build de producción en _fresh/
-deno task start                # sirve el build (_fresh/server.js)
+deno task dev                              # desarrollo con Vite
+deno task check                            # deno fmt --check . && deno lint . && deno check
+deno task build                            # build de producción en _fresh/
+deno task start                            # sirve el build (_fresh/server.js)
+deno test -A tests/must_not_break_test.ts  # suite de lo que no debe romperse
 
-deno fmt ruta/archivo.tsx      # formatear SOLO lo que tocaste
-deno lint ruta/archivo.tsx     # lint de lo que tocaste
-deno check routes/index.tsx    # tipos desde una entrada tocada
+deno fmt ruta/archivo.tsx                  # formatear SOLO lo que tocaste
+deno lint ruta/archivo.tsx                 # lint de lo que tocaste
+deno check routes/index.tsx                # tipos desde una entrada tocada
 ```
 
-- **Formatea solo los archivos que tocaste.** `deno fmt` y `deno fmt .` también
-  revisan `docs/API.md`, que no se formatea con Deno; no reformatees contenido
-  ajeno para "arreglar" el check.
-- **Baseline conocido del check:** `.agents` está excluido en `deno.json`, así
-  que `deno lint .` y `deno check` ya pasan. `deno task check` sigue fallando
-  solo porque `docs/API.md` no está formateado con Deno. No reformatees
-  `docs/API.md` ni lo excluyas de `deno.json` sin autorización. Mientras tanto
-  valida tu cambio con `deno fmt --check <archivos tocados>`,
-  `deno lint <archivos tocados>` y `deno check <entrada tocada>`; si el check
-  completo queda limpio, úsalo como puerta final. Reporta con honestidad
-  cualquier fallo del baseline que quede.
+- **Exclusiones de Deno:** `deno.json` excluye `.agents`, `.aistudio`, `docs` y
+  `**/_fresh/*`. Por eso `deno task check` no revisa skills, artefactos de AI
+  Studio, documentación ni el build. Si agregas una carpeta de herramientas o
+  artefactos, actualiza `exclude` en `deno.json` en lugar de reformatear su
+  contenido.
+- **Formatea solo los archivos que tocaste** cuando hagas cambios puntuales. No
+  reformatees `docs/API.md`, `.agents/`, `.aistudio/` ni carpetas de staging
+  como `docs/kallpa-deno/` para "arreglar" el check.
+- **Puerta de calidad:** deben pasar `deno task check`, `deno task build` y la
+  suite `tests/must_not_break_test.ts` (`deno test -A`). Si el check completo
+  falla, reporta con honestidad el fallo y no lo ocultes.
 - No uses `npm`, `yarn`, `pnpm` ni `npx` para el proyecto.
 - Dependencias nuevas: solo si son necesarias y justificadas en una línea; se
   agregan con Deno y actualizan `deno.json` y `deno.lock`. Prefiere Web
@@ -187,8 +188,9 @@ carpetas):
 routes/        rutas de página y handlers (basadas en archivos)
 islands/       componentes con interactividad que se hidratan en el cliente
 components/    UI reutilizable sin lógica de servidor
-lib/api/       cliente HTTP, tipos, errores, mappers (cuando se cree)
-lib/auth/      sesión, cookies y claims del lado servidor (cuando se cree)
+lib/api/       cliente HTTP, tipos, guards, errores, endpoints y config
+lib/auth/      sesión, cookies y claims del lado servidor
+tests/         pruebas de lo que no debe romperse y reglas de dominio
 assets/        assets/styles.css (único CSS permitido) y assets del proyecto
 static/        archivos públicos (favicon, imágenes, etc.)
 ```
@@ -473,10 +475,8 @@ Prohibido:
 
 ### Antes de decir "listo"
 
-1. `deno fmt --check`, `deno lint` y `deno check` pasan sobre los archivos
-   tocados. Si `deno task check` completo está limpio, también debe pasar; si
-   falla solo por `docs/API.md` sin formatear, repórtalo sin tocar
-   `docs/API.md`.
+1. `deno task check` pasa (formato, lint y tipos) y la suite
+   `tests/must_not_break_test.ts` pasa sin fallos (`deno test -A`).
 2. `deno task build` pasa y, cuando sea posible, la app se prueba servida desde
    el build (`deno task start`) y no solo en desarrollo.
 3. El flujo principal funciona de extremo a extremo con la API real en

@@ -1,0 +1,19 @@
+{
+  "name": "kallpa-deno",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+
+    "typescript": "~5.8.3",
+    "vite": "^6.4.6"
+  }
+}
